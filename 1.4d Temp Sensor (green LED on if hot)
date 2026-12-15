@@ -1,0 +1,29 @@
+###prints temp sensor reading###
+###in degrees celcius###
+###on-board green LED turns on if it gets hot###
+from machine import ADC
+import time
+from machine import Pin
+
+temp_sensor = ADC(4)
+led = Pin(25, Pin.OUT)
+
+def read_temp(): 
+    adc_value = temp_sensor.read_u16() # Read the raw ADC value     
+    voltage = adc_value * (3.3 / 65535.0) # Convert ADC value to voltage 
+    temp = 27 - (voltage - 0.706) / 0.001721 #volts to degrees C
+    temp = round(temp,2) # rounds the value to 2 decimal places
+    return temp
+  
+while True:
+    temp = read_temp() 
+    print(temp, "°C")
+    if temp >20:
+        led.value(1)
+    else:
+        led.value(0) 
+        
+    time.sleep(0.5)
+
+
+    
