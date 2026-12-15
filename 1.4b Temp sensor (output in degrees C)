@@ -1,0 +1,14 @@
+###prints a temperature value###
+###the 16 bit binary value is converted to degrees centigrade###
+
+from machine import ADC
+import time
+
+temp_sensor = ADC(4)
+
+while True:
+    adc_value = temp_sensor.read_u16() # Read the raw ADC value
+    voltage = adc_value * (3.3 / 65535.0)# Convert ADC value to voltage
+    temp = 27 - (voltage - 0.706) / 0.001721 # Converts to degrees C
+    print(temp, "°C")
+    time.sleep(1)
