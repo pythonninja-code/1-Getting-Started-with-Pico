@@ -1,0 +1,18 @@
+###prints a value showing the temp sensor reading###
+###the value is converted to degrees celcius###
+###a function is called every time the while loop loops###
+from machine import ADC
+import time
+  
+temp_sensor = ADC(4) 
+  
+def read_temp(): 
+    adc_value = temp_sensor.read_u16() # Read the raw ADC value     
+    voltage = adc_value * (3.3 / 65535.0) # Convert ADC value to voltage 
+    temp = 27 - (voltage - 0.706) / 0.001721 #volts to degrees C  
+    return temp
+  
+while True:
+    temp = read_temp() 
+    print(temp, "°C")
+    time.sleep(0.5)
