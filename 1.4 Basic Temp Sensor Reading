@@ -1,0 +1,11 @@
+###prints a value showing the temp sensor is reading and sending data###
+###this version is NOT in degrees centigrade###
+from machine import ADC
+import time
+
+temp_sensor = ADC(4)
+
+while True:
+    adc_value = temp_sensor.read_u16() 
+    print(adc_value)
+    time.sleep(1) 
